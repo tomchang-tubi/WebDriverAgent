@@ -20,6 +20,9 @@ NS_ASSUME_NONNULL_BEGIN
 /*! Element's frame in normalized (rounded dimensions without Infinity values) CGRect format */
 @property (nonatomic, readonly, assign) CGRect wdFrame;
 
+/*! Represents the element's frame as a CGRect, preserving the actual values. */
+@property (nonatomic, readonly, assign) CGRect wdNativeFrame;
+
 /*! Element's wsFrame in NSDictionary format */
 @property (nonatomic, readonly, copy) NSDictionary *wdRect;
 
@@ -34,6 +37,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 /*! Element's type */
 @property (nonatomic, readonly, copy) NSString *wdType;
+
+/*! Element's accessibility traits as a comma-separated string */
+@property (nonatomic, readonly, copy) NSString *wdTraits;
 
 /*! Element's value */
 @property (nonatomic, readonly, strong, nullable) NSString *wdValue;
@@ -64,6 +70,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 /*! Element's placeholder value */
 @property (nonatomic, readonly, copy, nullable) NSString *wdPlaceholderValue;
+
+/*! Element's minimum value */
+@property (nonatomic, readonly, strong, nullable) NSNumber *wdMinValue;
+
+/*! Element's maximum value */
+@property (nonatomic, readonly, strong, nullable) NSNumber *wdMaxValue;
 
 /**
  Returns value of given property specified in WebDriver Spec

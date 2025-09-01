@@ -19,11 +19,13 @@
 {
   self = [super init];
   if (self) {
-    self.wdFrame = CGRectMake(0, 0, 0, 0);
+    self.wdFrame = CGRectZero;
+    self.wdNativeFrame = CGRectZero;
     self.wdName = @"testName";
     self.wdLabel = @"testLabel";
     self.wdValue = @"magicValue";
     self.wdPlaceholderValue = @"testPlaceholderValue";
+    self.wdTraits = @"testTraits";
     self.wdVisible = YES;
     self.wdAccessible = YES;
     self.wdEnabled = YES;
@@ -69,7 +71,12 @@
   self.didResolve = YES;
 }
 
-- (id _Nonnull)fb_takeSnapshot:(BOOL)inDepth;
+- (id _Nonnull)fb_standardSnapshot;
+{
+  return [self lastSnapshot];
+}
+
+- (id _Nonnull)fb_customSnapshot;
 {
   return [self lastSnapshot];
 }
@@ -87,6 +94,11 @@
 - (id)fb_uid
 {
   return self.wdUID;
+}
+
+- (NSString *)wdTraits
+{
+  return self.wdTraits;
 }
 
 @end
